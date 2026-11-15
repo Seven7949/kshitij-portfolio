@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kshitij Parte | Robotics, Machine Learning and Neuroscience</title>
+<meta name="description" content="Kshitij Parte is a B.Tech student and researcher in automation and robotics, working across robotics, machine learning and neuroscience experiments. A portfolio told as a story.">
+<meta name="theme-color" content="#0c090b">
+<meta property="og:title" content="Kshitij Parte | Robotics, Machine Learning and Neuroscience">
+<meta property="og:description" content="A portfolio told as a story in seven chapters.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c090b'/%3E%3Cpath d='M16 4l9 12-9 12-9-12z' fill='none' stroke='%23e0475a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #0c090b;
+  --crypt: #150f12;
+  --bone: #e9e0d1;
+  --ash: #a89f94;
+  --blood: #7d1a2c;
+  --signal: #e0475a;
+  --brass: #b59a68;
+  --display: 'UnifrakturCook', 'Old English Text MT', serif;
+  --text: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::after { /* film grain over everything */
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 70;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+::selection { background: var(--blood); color: var(--bone); }
+svg { display: block; }
+
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--bone); color: var(--void); padding: 0.5rem 1rem; transition: top 0.2s; }
+.skip:focus { top: 1rem; }
+
+/* ---------- fixed chrome ---------- */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90; }
+.progress i { display: block; height: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 1.8rem;
+  color: var(--topc, #e9e0d1);
+  background: linear-gradient(to bottom, var(--topbg, rgba(12, 9, 11, 0.85)) 40%, transparent);
+  transition: color 0.4s;
+  pointer-events: none;
+}
+.topbar a { pointer-events: auto; }
+.topbar .mark { font-family: var(--display); font-size: 1.7rem; line-height: 1; }
+.topbar .write { font-style: italic; font-size: 1.1rem; border-bottom: 1px solid currentColor; }
+
+.rail { position: fixed; right: 1.1rem; top: 50%; transform: translateY(-50%); z-index: 60; color: var(--railc, #e9e0d1); transition: color 0.4s; display: none; }
+.rail ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.rail a { display: flex; justify-content: flex-end; align-items: center; gap: 0.7rem; font-style: italic; font-size: 1rem; }
+.rail .lbl { opacity: 0; transform: translateX(6px); transition: opacity 0.3s, transform 0.3s; white-space: nowrap; }
+.rail .dot { width: 0.55rem; height: 0.55rem; border: 1px solid currentColor; transform: rotate(45deg); transition: background 0.3s, transform 0.3s; }
+.rail a:hover .lbl, .rail a.on .lbl { opacity: 1; transform: none; }
+.rail a.on .dot { background: currentColor; transform: rotate(45deg) scale(1.3); }
+@media (min-width: 1100px) { .rail { display: block; } }
+
+.lantern { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .lantern {
+    display: block; position: fixed; inset: 0; z-index: 55; pointer-events: none;
+    background: radial-gradient(circle 520px at var(--mx, 50%) var(--my, 40%), transparent 0, rgba(0, 0, 0, 0.34) 100%);
+    opacity: 0; transition: opacity 1.2s;
+  }
+  .lantern.on { opacity: 1; }
+}
+
+/* ---------- shared pieces ---------- */
+.btn {
+  display: inline-block; padding: 0.6rem 1.6rem;
+  border: 1px solid var(--brass);
+  font-size: 1.12rem; font-weight: 600;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn.solid { background: var(--blood); border-color: var(--blood); }
+.btn:hover { background: var(--bone); border-color: var(--bone); color: var(--void); }
+
+.plate {
+  position: relative;
+  border: 1px solid var(--rule, rgba(181, 154, 104, 0.4));
+  padding: 1rem 1.1rem 0.9rem;
+  max-width: 340px; width: 100%;
+  font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.5;
+  background: rgba(12, 9, 11, 0.55);
+}
+.plate::before, .plate::after { content: "+"; position: absolute; font-size: 1rem; line-height: 1; color: var(--rule, var(--brass)); letter-spacing: 0; }
+.plate::before { top: -0.55rem; left: -0.3rem; }
+.plate::after { bottom: -0.55rem; right: -0.3rem; }
+.plate h3 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; color: var(--acc, var(--signal)); }
+.plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; }
+.plate dt { color: var(--mut, var(--ash)); }
+.plate dd { margin: 0; font-weight: 700; color: var(--fg, var(--bone)); letter-spacing: 0.1em; }
+.barcode {
+  height: 26px; margin-top: 0.8rem;
+  background: repeating-linear-gradient(90deg, var(--fg, var(--bone)) 0 1px, transparent 1px 3px, var(--fg, var(--bone)) 3px 5px, transparent 5px 6px, var(--fg, var(--bone)) 6px 7px, transparent 7px 10px);
+  opacity: 0.85;
+}
+
+/* ---------- prologue ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh;
+  display: grid; place-items: center; text-align: center;
+  padding: 6.5rem 1.25rem 8.5rem;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -3;
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 100%, rgba(125, 26, 44, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 50% 8%, rgba(181, 154, 104, 0.08), transparent 70%);
+}
+.rose {
+  position: absolute; z-index: -2;
+  width: min(150vmin, 1200px); aspect-ratio: 1;
+  left: 50%; top: 50%;
+  margin: calc(min(150vmin, 1200px) / -2) 0 0 calc(min(150vmin, 1200px) / -2);
+  color: var(--brass); opacity: 0.16;
+  animation: turn 300s linear infinite;
+}
+.mist {
+  position: absolute; inset: auto -20% 0 -20%; height: 45%; z-index: -1;
+  background:
+    radial-gradient(ellipse 40% 60% at 20% 70%, rgba(233, 224, 209, 0.07), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 75% 60%, rgba(233, 224, 209, 0.06), transparent 70%);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+.hero-inner { position: relative; max-width: 1100px; }
+.kicker { margin: 0 0 1.2rem; font-style: italic; font-size: 1.25rem; color: var(--ash); }
+.name { margin: 0; font-family: var(--display); font-weight: 700; line-height: 0.84; font-size: clamp(4.1rem, 16vw, 10rem); text-shadow: 0.035em 0.03em 0 rgba(125, 26, 44, 0.85); }
+.name span { display: block; animation: rise 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+.name span:nth-child(2) { margin-left: 18%; animation-delay: 0.45s; }
+.tag { margin: 2rem auto 0; max-width: 30ch; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.4; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 2.2rem; }
+.hero-plate { position: absolute; top: 6rem; right: 6.5rem; max-width: 300px; text-align: left; display: none; }
+.hero-plate .barcode { width: 100%; }
+@media (min-width: 1100px) { .hero-plate { display: block; } }
+.band {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--blood);
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  font-size: 0.95rem; line-height: 1.5; letter-spacing: 0.03em;
+  text-align: left;
+}
+.band p { margin: 0 auto; max-width: 1180px; }
+
+/* ---------- chapters ---------- */
+.ch {
+  --bg: var(--void); --fg: var(--bone); --mut: #9a9187; --dim: #857c72; --seen: #c9bfb1;
+  --rule: rgba(181, 154, 104, 0.35); --acc: var(--signal);
+  position: relative; background: var(--bg); color: var(--fg);
+  padding: clamp(5rem, 12vw, 9rem) clamp(1.25rem, 5vw, 4rem);
+}
+.ch-ink {
+  --bg: #c9b18c; --fg: #17110c; --mut: #4d3f31; --dim: #5b4b39; --seen: #2b2118;
+  --rule: rgba(23, 17, 12, 0.45); --acc: #8d2c19;
+  background:
+    radial-gradient(circle at 84% 12%, rgba(196, 98, 40, 0.38), transparent 11%),
+    radial-gradient(circle at 10% 82%, rgba(150, 90, 40, 0.28), transparent 16%),
+    radial-gradient(ellipse at 50% 45%, rgba(255, 240, 210, 0.2), transparent 70%),
+    var(--bg);
+  clip-path: polygon(0 1.4%, 5% 0.3%, 11% 1.1%, 17% 0.2%, 24% 0.9%, 31% 0.1%, 39% 1%, 47% 0.3%, 55% 1.2%, 63% 0.2%, 71% 0.9%, 79% 0.1%, 87% 1.1%, 94% 0.3%, 100% 0.9%, 100% 98.9%, 94% 99.8%, 87% 98.8%, 79% 99.9%, 71% 99.1%, 63% 99.8%, 55% 98.7%, 47% 99.7%, 39% 99%, 31% 99.9%, 24% 99.1%, 17% 99.8%, 11% 98.9%, 5% 99.7%, 0 98.6%);
+}
+.ch-ink::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.3; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.6'/%3E%3C/svg%3E");
+}
+.ch-red {
+  --bg: #10080a; --rule: rgba(224, 71, 90, 0.4); --mut: #a0877f;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(224, 71, 90, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(125, 26, 44, 0.3), transparent 70%),
+    var(--bg);
+}
+.ch-crypt { --bg: var(--crypt); }
+
+.ch-inner { position: relative; max-width: 1200px; margin: 0 auto; }
+.ch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.6rem; margin-bottom: clamp(2.2rem, 6vw, 4.5rem); }
+.num { font-family: var(--display); font-weight: 700; font-size: clamp(4.5rem, 13vw, 9rem); line-height: 0.8; color: var(--acc); }
+.ch-head h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.3rem, 5.8vw, 4.4rem); line-height: 1; }
+.ch-head .sub { width: 100%; margin: 0; font-style: italic; color: var(--mut); }
+
+.ch-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.flip .story { order: 2; }
+.story .ln { margin: 0 0 1.7rem; max-width: 30ch; font-size: clamp(1.45rem, 2.6vw, 2.05rem); line-height: 1.42; }
+.js .ln { color: var(--dim); transition: color 0.6s ease; }
+.js .ln.seen { color: var(--seen); }
+.js .ln.lit { color: var(--fg); }
+.story .plate { margin-top: 2.2rem; }
+.art { margin: 0; position: relative; }
+.art svg { width: 100%; height: auto; }
+
+/* ink figure */
+.ink-art { filter: drop-shadow(0 0 0 transparent); }
+
+/* gear rose chapter */
+.gear { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1; }
+.gear .rose { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0.85; animation-duration: 160s; color: var(--brass); }
+.gear .rose.rev { inset: 22%; width: 56%; height: 56%; animation-direction: reverse; animation-duration: 90s; color: var(--bone); opacity: 0.55; }
+.gear .core { z-index: 1; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; margin: -11% 0 0 -11%; border-radius: 50%; background: radial-gradient(circle, rgba(224, 71, 90, 0.55), rgba(125, 26, 44, 0.25) 55%, transparent 72%); animation: flicker 5s infinite; }
+
+/* stained-glass network */
+.net .win { fill: url(#glassred); stroke: var(--brass); stroke-width: 1.5; }
+.net .win2 { fill: none; stroke: var(--brass); stroke-opacity: 0.4; stroke-width: 1; }
+.net .edge { stroke: var(--signal); stroke-opacity: 0.38; stroke-width: 1; }
+.net .node { fill: var(--bone); animation: pulse 4.2s ease-in-out infinite; }
+.net .rosette { fill: none; stroke: var(--brass); stroke-width: 1.2; }
+
+/* winged eye */
+.wing .feather { fill: #150f12; stroke: var(--brass); stroke-width: 1.1; }
+.wing .feather.front { fill: #1d1216; stroke: var(--signal); stroke-opacity: 0.8; }
+.wing .quill { stroke: var(--brass); stroke-opacity: 0.55; stroke-width: 1; }
+.wing .iris { fill: #150f12; stroke: var(--signal); stroke-width: 2; }
+.wing .pupil { fill: var(--bone); }
+.wing .lid { fill: rgba(224, 71, 90, 0.12); stroke: var(--bone); stroke-width: 2; }
+.wing .halo { fill: none; stroke: var(--brass); stroke-opacity: 0.5; stroke-width: 1; }
+.wing .ray { stroke: var(--brass); stroke-opacity: 0.45; stroke-width: 1; }
+.wing .eye-glow { animation: flicker 6s infinite; }
+
+.wave { margin: clamp(3rem, 7vw, 5rem) 0 0; }
+.wave .trace {
+  position: relative; padding: 1rem 0;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: center;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.wave svg { width: 100%; height: 150px; }
+.wave path { fill: none; stroke: var(--signal); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.js .wave path { transition: stroke-dashoffset 4.5s cubic-bezier(.4, .1, .2, 1); }
+.wave figcaption { margin-top: 0.7rem; font-style: italic; color: var(--mut); font-size: 1.05rem; }
+
+/* relics */
+.works { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.works li { border-bottom: 1px solid var(--rule); }
+.works li:first-child { border-top: 1px solid var(--rule); }
+.work { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 2rem; padding: 1.7rem 0.5rem; transition: padding 0.3s, background 0.3s; }
+.work h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.15; }
+.work .kind { font-style: italic; color: var(--acc); align-self: center; }
+.work p { grid-column: 1 / -1; margin: 0.3rem 0 0; color: var(--mut); max-width: 62ch; }
+.work .tags { grid-column: 1 / -1; font-style: italic; font-size: 1.02rem; color: var(--mut); }
+.work:hover { padding-left: 1.4rem; background: linear-gradient(90deg, rgba(125, 26, 44, 0.3), transparent 70%); }
+.work:hover h3 { color: #fff; }
+
+/* path */
+.path { position: relative; margin: 0; padding: 0 0 0 2rem; list-style: none; max-width: 760px; }
+.path::before { content: ""; position: absolute; left: 0.3rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: var(--rule); }
+.path li { position: relative; padding-bottom: 2.3rem; }
+.path li:last-child { padding-bottom: 0; }
+.path li::before { content: ""; position: absolute; left: -2rem; top: 0.55rem; width: 0.65rem; height: 0.65rem; border: 1px solid var(--acc); background: var(--bg); transform: rotate(45deg); }
+.path li:first-child::before { background: var(--acc); }
+.path .when { font-style: italic; color: var(--acc); font-weight: 600; }
+.path h3 { margin: 0; font-size: 1.7rem; line-height: 1.25; }
+.path p { margin: 0.3rem 0 0; color: var(--mut); max-width: 56ch; }
+
+/* invitation */
+.finale { text-align: left; }
+.mail {
+  display: inline-block; margin-top: 0.6rem;
+  font-family: var(--display); font-size: clamp(1.9rem, 5.4vw, 3.6rem); line-height: 1.2;
+  border-bottom: 1px solid var(--blood); padding-bottom: 0.15rem;
+  transition: color 0.25s, border-color 0.25s; overflow-wrap: anywhere;
+}
+.mail:hover { color: var(--signal); border-color: var(--signal); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 2.2rem 0 0; padding: 0; list-style: none; }
+.links a { font-style: italic; border-bottom: 1px solid var(--rule); transition: color 0.2s, border-color 0.2s; }
+.links a:hover { color: var(--brass); border-color: var(--brass); }
+
+footer { background: var(--void); border-top: 1px solid rgba(181, 154, 104, 0.3); padding: 2.2rem 1rem 2.8rem; text-align: center; color: var(--ash); font-style: italic; font-size: 1.05rem; }
+footer .rule { display: block; width: 0.55rem; height: 0.55rem; margin: 0 auto 1rem; background: var(--blood); transform: rotate(45deg); }
+
+/* ---------- motion ---------- */
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes flicker {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  8% { opacity: 0.78; transform: scale(0.985); }
+  15% { opacity: 1; transform: scale(1.012); }
+  31% { opacity: 0.85; transform: scale(0.99); }
+  47% { opacity: 1; transform: scale(1.015); }
+  63% { opacity: 0.8; transform: scale(0.985); }
+  78% { opacity: 0.98; transform: scale(1.005); }
+}
+@keyframes rise { from { opacity: 0; letter-spacing: 0.14em; filter: blur(8px); } to { opacity: 1; letter-spacing: 0; filter: blur(0); } }
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rose, .mist, .gear .core, .name span, .net .node, .wing .eye-glow { animation: none; }
+  .js .ln, .js .wave path { transition: none; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  .ch-body { grid-template-columns: 1fr; }
+  .flip .story { order: 0; }
+  .story .ln { max-width: none; }
+  .art { max-width: 520px; }
+  .name span:nth-child(2) { margin-left: 10%; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.15rem; }
+  .work { grid-template-columns: 1fr; }
+  .band { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contact">Skip to contact</a>
+<div class="lantern" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <ellipse id="petal" cx="300" cy="188" rx="38" ry="90"/>
+    <line id="spoke" x1="300" y1="56" x2="300" y2="262"/>
+  </defs>
+  <symbol id="gearrose" viewBox="0 0 600 600">
+    <g fill="none" stroke="currentColor" stroke-width="1.3">
+      <circle cx="300" cy="300" r="292" stroke-width="16" stroke-dasharray="15 13.67"/>
+      <circle cx="300" cy="300" r="276"/>
+      <circle cx="300" cy="300" r="124" stroke-width="10" stroke-dasharray="12 13.13"/>
+      <circle cx="300" cy="300" r="104"/>
+      <circle cx="300" cy="300" r="44"/>
+      <use href="#petal" transform="rotate(0 300 300)"/>
+      <use href="#petal" transform="rotate(30 300 300)"/>
+      <use href="#petal" transform="rotate(60 300 300)"/>
+      <use href="#petal" transform="rotate(90 300 300)"/>
+      <use href="#petal" transform="rotate(120 300 300)"/>
+      <use href="#petal" transform="rotate(150 300 300)"/>
+      <use href="#petal" transform="rotate(180 300 300)"/>
+      <use href="#petal" transform="rotate(210 300 300)"/>
+      <use href="#petal" transform="rotate(240 300 300)"/>
+      <use href="#petal" transform="rotate(270 300 300)"/>
+      <use href="#petal" transform="rotate(300 300 300)"/>
+      <use href="#petal" transform="rotate(330 300 300)"/>
+      <use href="#spoke" transform="rotate(15 300 300)"/>
+      <use href="#spoke" transform="rotate(45 300 300)"/>
+      <use href="#spoke" transform="rotate(75 300 300)"/>
+      <use href="#spoke" transform="rotate(105 300 300)"/>
+      <use href="#spoke" transform="rotate(135 300 300)"/>
+      <use href="#spoke" transform="rotate(165 300 300)"/>
+      <use href="#spoke" transform="rotate(195 300 300)"/>
+      <use href="#spoke" transform="rotate(225 300 300)"/>
+      <use href="#spoke" transform="rotate(255 300 300)"/>
+      <use href="#spoke" transform="rotate(285 300 300)"/>
+      <use href="#spoke" transform="rotate(315 300 300)"/>
+      <use href="#spoke" transform="rotate(345 300 300)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="mark" href="#top" aria-label="Back to the start">KP</a>
+  <a class="write" href="#contact">Write to me</a>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+  <ol>
+    <li><a href="#top" data-ch="top"><span class="lbl">Prologue</span><span class="dot"></span></a></li>
+    <li><a href="#ch1" data-ch="ch1"><span class="lbl">The Spark</span><span class="dot"></span></a></li>
+    <li><a href="#ch2" data-ch="ch2"><span class="lbl">The Body</span><span class="dot"></span></a></li>
+    <li><a href="#ch3" data-ch="ch3"><span class="lbl">The Mind</span><span class="dot"></span></a></li>
+    <li><a href="#ch4" data-ch="ch4"><span class="lbl">The Signal</span><span class="dot"></span></a></li>
+    <li><a href="#ch5" data-ch="ch5"><span class="lbl">The Relics</span><span class="dot"></span></a></li>
+    <li><a href="#ch6" data-ch="ch6"><span class="lbl">The Path</span><span class="dot"></span></a></li>
+    <li><a href="#contact" data-ch="contact"><span class="lbl">The Invitation</span><span class="dot"></span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- PROLOGUE -->
+<header class="hero" id="top" data-name="Prologue">
+  <svg class="rose" aria-hidden="true"><use href="#gearrose"/></svg>
+  <div class="mist" aria-hidden="true"></div>
+
+  <aside class="plate hero-plate" aria-label="Dossier">
+    <h3>Dossier</h3>
+    <dl>
+      <dt>Subject</dt><dd>Kshitij Parte</dd>
+      <dt>Discipline</dt><dd>Automation &amp; Robotics</dd>
+      <dt>Fields</dt><dd>ML, Neuroscience</dd>
+      <dt>Status</dt><dd>Researcher</dd>
+      <dt>File</dt><dd>2026</dd>
+    </dl>
+    <div class="barcode" aria-hidden="true"></div>
+  </aside>
+
+  <div class="hero-inner">
+    <p class="kicker">A story in seven chapters</p>
+    <h1 class="name"><span>Kshitij</span><span>Parte</span></h1>
+    <p class="tag">Engineer and researcher, building machines that move, learn and listen.</p>
+    <div class="actions">
+      <a class="btn solid" href="#ch1">Begin the story</a>
+      <a class="btn" href="#contact">Skip to the end</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <p>A machine begins as a question about motion. A mind begins as a question about the machine. This is the record of one person following both questions into the dark, one chapter at a time.</p>
+  </div>
+</header>
+
+<!-- I. THE SPARK -->
+<section class="ch ch-ink" id="ch1" data-name="The Spark">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">I</span>
+      <h2>Why things move</h2>
+      <p class="sub">Chapter one: The Spark</p>
+    </div>
+    <div class="ch-body">
+      <div class="story">
+        <p class="ln">It began with a plain question: why does a thing move at all?</p>
+        <p class="ln">A wheel, a hinge, a hand. Then a harder question: what decides that they should?</p>
+        <p class="ln">My name is Kshitij Parte. I study Automation and Robotics at the B.Tech level, and I work as a researcher.</p>
+        <p class="ln">This is the story of how a curiosity about machines led me, step by step, toward the mind.</p>
+      </div>
+      <figure class="art">
+        <svg class="ink-art" viewBox="0 0 600 620" role="img" aria-label="Ink drawing of a many-armed mechanical figure standing before a pale sun, with a brush-drawn heart-mind character above it">
+          <defs>
+            <filter id="inkf" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+            </filter>
+            <g id="arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0 0 L105 -22 L200 12" stroke-width="13"/>
+              <circle cx="105" cy="-22" r="10" stroke="none"/>
+              <circle cx="0" cy="0" r="12" stroke="none"/>
+              <path d="M200 12 q20 -4 34 -26 M200 12 q26 6 46 2 M200 12 q16 18 26 40" stroke-width="5"/>
+            </g>
+          </defs>
+          <circle cx="300" cy="250" r="185" fill="rgba(245,228,196,.5)"/>
+          <g stroke="#5a4a38" stroke-width="1.2" opacity=".5" data-rays="72" data-r1="196" data-r2="238" data-cx="300" data-cy="250"></g>
+          <g fill="none" stroke="#17110c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#inkf)">
+            <path d="M276 100 L266 124"/>
+            <path d="M284 118 C286 142 294 152 310 152 L330 152 C340 152 342 146 340 136"/>
+            <path d="M303 94 L309 112"/>
+            <path d="M330 102 L340 124"/>
+          </g>
+          <g filter="url(#inkf)" fill="#17110c" stroke="#17110c">
+            <g transform="translate(300 292) rotate(-64)"><use href="#arm"/></g>
+            <g transform="translate(300 292) rotate(-30)"><use href="#arm"/></g>
+            <g transform="translate(300 300) rotate(4)"><use href="#arm"/></g>
+            <g transform="translate(300 306) rotate(38)"><use href="#arm"/></g>
+            <g transform="translate(300 292) scale(-1 1) rotate(-64)"><use href="#arm"/></g>
+            <g transform="translate(300 292) scale(-1 1) rotate(-30)"><use href="#arm"/></g>
+            <g transform="translate(300 300) scale(-1 1) rotate(4)"><use href="#arm"/></g>
+            <g transform="translate(300 306) scale(-1 1) rotate(38)"><use href="#arm"/></g>
+            <path stroke="none" d="M300 262 C262 268 236 300 226 360 C214 440 170 500 120 600 L480 600 C430 500 388 440 376 360 C366 300 340 268 300 262Z"/>
+            <ellipse stroke="none" cx="301" cy="226" rx="31" ry="33"/>
+            <path fill="none" stroke-width="9" stroke-linecap="round" d="M286 204 C250 160 268 118 330 106 M300 198 C298 150 344 108 402 118 M318 204 C362 170 412 150 456 126 M282 226 C240 242 220 292 198 344 M322 226 C362 252 382 292 402 344"/>
+            <path stroke="none" d="M0 620 L0 590 C20 566 44 580 62 556 C80 536 104 566 126 548 C150 530 168 562 196 566 L230 580 L380 580 C410 560 430 534 458 552 C482 566 500 540 526 556 C552 570 580 552 600 586 L600 620Z"/>
+          </g>
+          <ellipse cx="302" cy="238" rx="14" ry="18" fill="#d9c4a0"/>
+          <path d="M295 236 q7 4 14 0" fill="none" stroke="#17110c" stroke-width="1.6" stroke-linecap="round"/>
+          <g data-splatter="46"></g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- II. THE BODY -->
+<section class="ch" id="ch2" data-name="The Body">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">II</span>
+      <h2>Learning to build</h2>
+      <p class="sub">Chapter two: The Body</p>
+    </div>
+    <div class="ch-body flip">
+      <div class="story">
+        <p class="ln">First came the body: frames, motors, sensors and the quiet arithmetic of control.</p>
+        <p class="ln">In robotics, nothing stays abstract for long. An equation becomes a motion, or it becomes a mistake.</p>
+        <p class="ln">I work on [your robotics focus: manipulators, mobile robots, embedded control].</p>
+        <aside class="plate" aria-label="Robotics summary">
+          <h3>Body</h3>
+          <dl>
+            <dt>Domain</dt><dd>Robotics</dd>
+            <dt>Layers</dt><dd>Actuation, Sensing, Control</dd>
+            <dt>Stack</dt><dd>[Your tools]</dd>
+          </dl>
+          <div class="barcode" aria-hidden="true"></div>
+        </aside>
+      </div>
+      <figure class="art">
+        <div class="gear" role="img" aria-label="A rose window built from gears">
+          <svg class="rose" aria-hidden="true"><use href="#gearrose"/></svg>
+          <svg class="rose rev" aria-hidden="true"><use href="#gearrose"/></svg>
+          <div class="core"></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- III. THE MIND -->
+<section class="ch ch-red" id="ch3" data-name="The Mind">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">III</span>
+      <h2>Teaching it to learn</h2>
+      <p class="sub">Chapter three: The Mind</p>
+    </div>
+    <div class="ch-body">
+      <div class="story">
+        <p class="ln">A body that only obeys is a puppet. So I turned to machine learning.</p>
+        <p class="ln">Models that see patterns I cannot, and fail in ways that teach me more than success does.</p>
+        <p class="ln">I work on [your machine learning focus: perception, control, signal modelling].</p>
+        <aside class="plate" aria-label="Machine learning summary">
+          <h3>Mind</h3>
+          <dl>
+            <dt>Domain</dt><dd>Machine learning</dd>
+            <dt>Method</dt><dd>[Your methods]</dd>
+            <dt>Stack</dt><dd>[Your tools]</dd>
+          </dl>
+          <div class="barcode" aria-hidden="true"></div>
+        </aside>
+      </div>
+      <figure class="art">
+        <svg class="net" id="net" viewBox="0 0 600 400" role="img" aria-label="Three stained-glass windows whose panes hold the nodes of a neural network, joined by glowing lines">
+          <defs>
+            <linearGradient id="glassred" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e0475a" stop-opacity="0.42"/>
+              <stop offset="1" stop-color="#7d1a2c" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- IV. THE SIGNAL -->
+<section class="ch" id="ch4" data-name="The Signal">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">IV</span>
+      <h2>Listening to the brain</h2>
+      <p class="sub">Chapter four: The Signal</p>
+    </div>
+    <div class="ch-body flip">
+      <div class="story">
+        <p class="ln">Then the question turned around. If I can teach a machine to learn, what is a brain actually doing?</p>
+        <p class="ln">In neuroscience experiments, I record signals from living systems and try to read them honestly.</p>
+        <p class="ln">Noise is not the enemy. It is the first thing the data teaches you to respect.</p>
+        <p class="ln">I work on [your neuroscience focus: EEG, behavioural experiments, neural signal analysis].</p>
+      </div>
+      <figure class="art">
+        <svg class="wing" id="wing" viewBox="0 0 440 520" role="img" aria-label="A winged eye, drawn as a fan of feathers around a single open eye"></svg>
+      </figure>
+    </div>
+    <figure class="wave">
+      <div class="trace">
+        <svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path id="wavepath" d=""/></svg>
+      </div>
+      <figcaption>An illustrative signal trace. Swap in a real recording from your own experiments.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- V. THE RELICS -->
+<section class="ch ch-crypt" id="ch5" data-name="The Relics">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">V</span>
+      <h2>What I have made</h2>
+      <p class="sub">Chapter five: The Relics</p>
+    </div>
+    <div class="story">
+      <p class="ln">Every story leaves objects behind. These are mine.</p>
+    </div>
+    <ul class="works">
+      <li>
+        <a class="work" href="#">
+          <h3>[Robotics project name]</h3><span class="kind">Robotics, [Year]</span>
+          <p>[One or two sentences: what the robot does, what you designed or built, and what you learned.]</p>
+          <span class="tags">[Tools and methods]</span>
+        </a>
+      </li>
+      <li>
+        <a class="work" href="#">
+          <h3>[Machine learning project name]</h3><span class="kind">Machine learning, [Year]</span>
+          <p>[One or two sentences: the problem, the model, and the result.]</p>
+          <span class="tags">[Tools and methods]</span>
+        </a>
+      </li>
+      <li>
+        <a class="work" href="#">
+          <h3>[Neuroscience experiment name]</h3><span class="kind">Neuroscience, [Year]</span>
+          <p>[One or two sentences: the question you asked, how you recorded, and what you found.]</p>
+          <span class="tags">[Tools and methods]</span>
+        </a>
+      </li>
+      <li>
+        <a class="work" href="#">
+          <h3>[Paper, thesis or poster title]</h3><span class="kind">Research, [Year]</span>
+          <p>[Where it was presented or published, and the one idea you want people to remember.]</p>
+          <span class="tags">[Venue or collaborators]</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- VI. THE PATH -->
+<section class="ch ch-ink" id="ch6" data-name="The Path">
+  <div class="ch-inner">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">VI</span>
+      <h2>Where it has led</h2>
+      <p class="sub">Chapter six: The Path</p>
+    </div>
+    <div class="story">
+      <p class="ln">Looking back, the road was one road: from the body, to the mind, to the signal between them.</p>
+    </div>
+    <ol class="path">
+      <li>
+        <span class="when">[Year] to now</span>
+        <h3>Researcher</h3>
+        <p>[Lab, guide or institution]. Work across robotics, machine learning and neuroscience experiments.</p>
+      </li>
+      <li>
+        <span class="when">[Year]</span>
+        <h3>[Award, paper, competition or talk]</h3>
+        <p>[One line about what it was and why it mattered.]</p>
+      </li>
+      <li>
+        <span class="when">[Year] to [Year]</span>
+        <h3>B.Tech, Automation and Robotics</h3>
+        <p>[University name]. Where the questions began.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- VII. THE INVITATION -->
+<section class="ch ch-red" id="contact" data-name="The Invitation">
+  <div class="ch-inner finale">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">VII</span>
+      <h2>The story continues</h2>
+      <p class="sub">Chapter seven: The Invitation</p>
+    </div>
+    <div class="story">
+      <p class="ln">The story is still being written.</p>
+      <p class="ln">If you are building something with a body and a mind, or trying to understand how minds work, I would like to hear from you.</p>
+    </div>
+    <a class="mail" href="mailto:hello@yourdomain.in">hello@yourdomain.in</a>
+    <ul class="links">
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Google Scholar</a></li>
+      <li><a href="#">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="rule" aria-hidden="true"></span>
+  &copy; <span id="year">2026</span> Kshitij Parte. Built by hand, lit by candle.
+</footer>
+
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var hasIO = 'IntersectionObserver' in window;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  if (hasIO) root.classList.add('js');
+
+  function el(name, attrs, parent) {
+    var e = doc.createElementNS(NS, name);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function seeded(seed) { var s = seed; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+
+  var yr = doc.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* sun rays */
+  var rays = doc.querySelectorAll('[data-rays]');
+  for (var r = 0; r < rays.length; r++) {
+    var g = rays[r], n = +g.getAttribute('data-rays'), r1 = +g.getAttribute('data-r1'), r2 = +g.getAttribute('data-r2');
+    var cx = +g.getAttribute('data-cx'), cy = +g.getAttribute('data-cy');
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2, jitter = (i % 3 === 0) ? 0 : (i % 3 === 1 ? 10 : 22);
+      el('line', { x1: cx + Math.cos(a) * r1, y1: cy + Math.sin(a) * r1, x2: cx + Math.cos(a) * (r2 - jitter), y2: cy + Math.sin(a) * (r2 - jitter) }, g);
+    }
+  }
+
+  /* ink splatter */
+  var sp = doc.querySelector('[data-splatter]');
+  if (sp) {
+    var rnd = seeded(11), cnt = +sp.getAttribute('data-splatter');
+    for (var s = 0; s < cnt; s++) {
+      var warm = rnd() > 0.55;
+      el('circle', { cx: (rnd() * 600).toFixed(1), cy: (rnd() * 520).toFixed(1), r: (0.8 + rnd() * 3.4).toFixed(1), fill: warm ? '#b5532a' : '#17110c', opacity: (0.25 + rnd() * 0.5).toFixed(2) }, sp);
+    }
+  }
+
+  /* stained-glass neural network */
+  var net = doc.getElementById('net');
+  if (net) {
+    var xs = [20, 220, 420], W = 160, counts = [4, 5, 3];
+    var layers = [], rn = seeded(5);
+    for (var w = 0; w < 3; w++) {
+      var x0 = xs[w];
+      el('path', { class: 'win', d: 'M' + x0 + ' 380 V130 C' + x0 + ' 70 ' + (x0 + 60) + ' 30 ' + (x0 + 80) + ' 0 C' + (x0 + 100) + ' 30 ' + (x0 + 160) + ' 70 ' + (x0 + 160) + ' 130 V380Z' }, net);
+      el('path', { class: 'win2', d: 'M' + (x0 + 14) + ' 380 V132 C' + (x0 + 14) + ' 80 ' + (x0 + 62) + ' 44 ' + (x0 + 80) + ' 20 C' + (x0 + 98) + ' 44 ' + (x0 + 146) + ' 80 ' + (x0 + 146) + ' 132 V380Z' }, net);
+      el('circle', { class: 'rosette', cx: x0 + 80, cy: 96, r: 18 }, net);
+      el('circle', { class: 'rosette', cx: x0 + 80, cy: 96, r: 7 }, net);
+      var pts = [], c = counts[w], top = 168, bot = 352;
+      for (var k = 0; k < c; k++) {
+        pts.push({ x: x0 + 80 + (rn() - 0.5) * 70, y: top + (bot - top) * (k + 0.5) / c + (rn() - 0.5) * 14 });
+      }
+      layers.push(pts);
+    }
+    for (var l = 0; l < 2; l++) {
+      for (var p = 0; p < layers[l].length; p++) {
+        for (var q = 0; q < layers[l + 1].length; q++) {
+          el('line', { class: 'edge', x1: layers[l][p].x.toFixed(1), y1: layers[l][p].y.toFixed(1), x2: layers[l + 1][q].x.toFixed(1), y2: layers[l + 1][q].y.toFixed(1) }, net);
+        }
+      }
+    }
+    for (var l2 = 0; l2 < 3; l2++) {
+      for (var m = 0; m < layers[l2].length; m++) {
+        el('circle', { class: 'node', cx: layers[l2][m].x.toFixed(1), cy: layers[l2][m].y.toFixed(1), r: 6, style: 'animation-delay:' + ((l2 * 1.1) + m * 0.35).toFixed(2) + 's' }, net);
+      }
+    }
+  }
+
+  /* winged eye */
+  var wing = doc.getElementById('wing');
+  if (wing) {
+    var ecx = 220, ecy = 340;
+    el('circle', { class: 'eye-glow', cx: ecx, cy: ecy, r: 150, fill: 'rgba(224,71,90,0.16)' }, wing);
+    var rg = el('g', {}, wing);
+    for (var t = 0; t < 36; t++) {
+      var ang = Math.PI + (t / 35) * Math.PI;
+      el('line', { class: 'ray', x1: ecx + Math.cos(ang) * 150, y1: ecy - 40 + Math.sin(ang) * 150, x2: ecx + Math.cos(ang) * (t % 2 ? 176 : 196), y2: ecy - 40 + Math.sin(ang) * (t % 2 ? 176 : 196) }, rg);
+    }
+    el('circle', { class: 'halo', cx: ecx, cy: ecy - 40, r: 146 }, wing);
+    function feather(parent, x, y, angle, len, wid, front) {
+      var tr = 'translate(' + x + ' ' + y + ') rotate(' + angle + ')';
+      el('path', { class: 'feather' + (front ? ' front' : ''), transform: tr,
+        d: 'M0 0 C ' + wid + ' ' + (-len * 0.3) + ' ' + (wid * 0.7) + ' ' + (-len * 0.82) + ' 0 ' + (-len) + ' C ' + (-wid * 0.7) + ' ' + (-len * 0.82) + ' ' + (-wid) + ' ' + (-len * 0.3) + ' 0 0Z' }, parent);
+      el('line', { class: 'quill', transform: tr, x1: 0, y1: -len * 0.08, x2: 0, y2: -len * 0.9 }, parent);
+    }
+    [-1, 1].forEach(function (side) {
+      var gw = el('g', {}, wing), bx = ecx + side * 16, by = ecy - 8;
+      for (var i = 0; i < 9; i++) feather(gw, bx, by, side * (18 + i * 10.5), 250 - i * 15, 30 - i * 1.2, false);
+      for (var j = 0; j < 7; j++) feather(gw, bx, by, side * (32 + j * 11.5), 168 - j * 10, 24 - j * 1.2, true);
+      [[58, 128, 11], [84, 112, 9]].forEach(function (e) {
+        var a = e[0] * Math.PI / 180, ex = bx + side * Math.sin(a) * e[1], ey = by - Math.cos(a) * e[1];
+        el('circle', { cx: ex, cy: ey, r: e[2], fill: '#0c090b', stroke: '#b59a68', 'stroke-width': 1.3 }, gw);
+        el('circle', { cx: ex, cy: ey, r: e[2] * 0.42, fill: '#e9e0d1' }, gw);
+      });
+    });
+    el('path', { class: 'lid', d: 'M126 340 Q220 266 314 340 Q220 414 126 340Z' }, wing);
+    el('circle', { class: 'iris', cx: ecx, cy: ecy, r: 31 }, wing);
+    el('circle', { class: 'pupil', cx: ecx, cy: ecy, r: 12 }, wing);
+    el('circle', { cx: ecx - 9, cy: ecy - 10, r: 4, fill: '#fff', opacity: 0.8 }, wing);
+  }
+
+  /* illustrative signal trace */
+  var wp = doc.getElementById('wavepath');
+  if (wp) {
+    var rw = seeded(23), d = '', N = 420;
+    for (var i2 = 0; i2 <= N; i2++) {
+      var x = (i2 / N) * 1200;
+      var env = 0.45 + 0.55 * Math.abs(Math.sin(i2 * 0.031 + 0.6) * Math.cos(i2 * 0.013));
+      var y = 75 + env * (20 * Math.sin(i2 * 0.34) + 13 * Math.sin(i2 * 0.87 + 1.1) + 7 * Math.sin(i2 * 1.9)) + (rw() - 0.5) * 16 * (0.4 + env);
+      if (i2 === 118 || i2 === 303) y -= 48 * (i2 === 118 ? 1 : -0.8);
+      d += (i2 === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + Math.max(8, Math.min(142, y)).toFixed(1) + ' ';
+    }
+    wp.setAttribute('d', d);
+    var len = 0;
+    try { len = wp.getTotalLength(); } catch (e) { len = 0; }
+    if (hasIO && !reduce && len) {
+      wp.style.strokeDasharray = len;
+      wp.style.strokeDashoffset = len;
+      var wio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { wp.style.strokeDashoffset = 0; wio.disconnect(); } });
+      }, { threshold: 0.4 });
+      wio.observe(wp.parentNode);
+    }
+  }
+
+  /* lantern-lit narration */
+  var lines = doc.querySelectorAll('.ln');
+  if (hasIO && lines.length) {
+    var lio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var t = en.target;
+        if (en.isIntersecting) { t.classList.add('lit'); t.classList.remove('seen'); }
+        else if (en.boundingClientRect.top < 0) { t.classList.remove('lit'); t.classList.add('seen'); }
+        else { t.classList.remove('lit'); t.classList.remove('seen'); }
+      });
+    }, { rootMargin: '-34% 0px -34% 0px', threshold: 0 });
+    for (var li = 0; li < lines.length; li++) lio.observe(lines[li]);
+  }
+
+  /* chapter rail */
+  var links = {}, anchors = doc.querySelectorAll('.rail a');
+  for (var ai = 0; ai < anchors.length; ai++) links[anchors[ai].getAttribute('data-ch')] = anchors[ai];
+  var chapters = doc.querySelectorAll('header.hero, section.ch');
+  if (hasIO) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var k in links) links[k].classList.remove('on');
+        var a = links[en.target.id];
+        if (a) a.classList.add('on');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    for (var ci = 0; ci < chapters.length; ci++) cio.observe(chapters[ci]);
+  }
+
+  /* progress bar and lantern */
+  var bar = doc.querySelector('.progress i'), lantern = doc.querySelector('.lantern'), tick = false, mx = 0, my = 0, moved = false;
+  var secs = doc.querySelectorAll('header.hero, section.ch');
+  function isInkAt(y) {
+    for (var i = 0; i < secs.length; i++) {
+      var b = secs[i].getBoundingClientRect();
+      if (y >= b.top && y < b.bottom) return secs[i].classList.contains('ch-ink');
+    }
+    return false;
+  }
+  function onScroll() {
+    var h = root.scrollHeight - window.innerHeight;
+    if (bar) bar.style.setProperty('--p', h > 0 ? (window.scrollY / h).toFixed(4) : 0);
+    var inkTop = isInkAt(36);
+    root.style.setProperty('--topc', inkTop ? '#17110c' : '#e9e0d1');
+    root.style.setProperty('--topbg', inkTop ? 'rgba(201, 177, 140, 0.92)' : 'rgba(12, 9, 11, 0.85)');
+    root.style.setProperty('--railc', isInkAt(window.innerHeight / 2) ? '#17110c' : '#e9e0d1');
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { onScroll(); tick = false; }); } }, { passive: true });
+  onScroll();
+  if (lantern && !reduce) {
+    var pending = false;
+    window.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!moved) { moved = true; lantern.classList.add('on'); }
+      if (!pending) { pending = true; requestAnimationFrame(function () { lantern.style.setProperty('--mx', mx + 'px'); lantern.style.setProperty('--my', my + 'px'); pending = false; }); }
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
