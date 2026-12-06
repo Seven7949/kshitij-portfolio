@@ -20,7 +20,7 @@ To deploy, serve the repository root as-is. On Cloudflare Pages: framework prese
 ## Before going live: fill these in
 
 1. **Contact email**: replace `hello@yourdomain.in` in `index.html` (it appears 3 times, including the form's `data-email`).
-2. **Site address**: if you use a custom domain, find-and-replace `https://kshitij-portfolio.pages.dev/` in `index.html`, `robots.txt` and `sitemap.xml`.
+2. **Site address**: if you use a custom domain, find-and-replace `https://kshitij-portfolio-ejj.pages.dev/` in `index.html`, `robots.txt` and `sitemap.xml`.
 3. **Profile links**: set the GitHub, LinkedIn, Google Scholar and Resume links in chapter VII, and add the same profile URLs to the `"sameAs": []` list in the JSON-LD block in `<head>`. That is how Google ties your profiles to this site.
 4. **Placeholders**: every `[bracketed]` text (projects, years, tools, university, awards) is a placeholder. Real project names and results are what search engines rank.
 5. **Optional, recommended**: create a free form endpoint (Formspree or Web3Forms) and paste it into the form's `data-endpoint` so leads arrive without the visitor's mail app opening.
